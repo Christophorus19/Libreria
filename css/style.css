@@ -1,0 +1,612 @@
+/* ============================================================
+   Librería El Rincón — css/style.css
+   Diseño Mobile-First: primero se escribe para móvil y los
+   media queries (min-width) añaden mejoras para pantallas
+   grandes. Sin librerías externas: tipografía del sistema.
+   ============================================================ */
+
+/* ---------- Variables ---------- */
+:root {
+  --color-fondo: #fffaf3;
+  --color-superficie: #fffdf8;
+  --color-texto: #2e2118;
+  --color-texto-suave: #6b5b4c;
+  --color-primario: #6b3f22;
+  --color-primario-oscuro: #4f2d16;
+  --color-acento: #dd8a2e;
+  --color-acento-suave: #fdeeda;
+  --color-borde: #eadbc8;
+  --color-whatsapp: #177245;
+  --color-whatsapp-hover: #0f5c36;
+  --color-prestamo-fondo: #e3f2e7;
+  --color-prestamo-texto: #14532d;
+  --color-venta-fondo: var(--color-acento-suave);
+  --color-venta-texto: #7c4a12;
+  --color-reserva-fondo: #e8eefc;
+  --color-reserva-texto: #1e3a6e;
+  --radio: 16px;
+  --sombra: 0 2px 10px rgba(79, 45, 22, 0.08);
+  --sombra-alta: 0 10px 28px rgba(79, 45, 22, 0.16);
+  --ancho-maximo: 1120px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  color: var(--color-primario-oscuro);
+}
+
+p {
+  margin-top: 0;
+}
+
+section {
+  scroll-margin-top: 84px;
+}
+
+.contenedor {
+  width: min(var(--ancho-maximo), 92%);
+  margin-inline: auto;
+}
+
+/* Enlace para saltar directo al contenido (accesibilidad) */
+.enlace-saltar {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 20;
+  padding: 0.6rem 1rem;
+  background-color: var(--color-primario-oscuro);
+  color: #fff;
+}
+
+.enlace-saltar:focus {
+  left: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.boton-whatsapp {
+  background-color: var(--color-whatsapp);
+  color: #fff;
+}
+
+.boton-whatsapp:hover {
+  background-color: var(--color-whatsapp-hover);
+}
+
+.boton-secundario {
+  background-color: transparent;
+  border-color: var(--color-primario);
+  color: var(--color-primario-oscuro);
+}
+
+.boton-secundario:hover {
+  background-color: var(--color-acento-suave);
+}
+
+.boton-tarjeta {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.encabezado-interior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding-block: 0.6rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+.logo-imagen {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--color-borde);
+  background-color: #fff;
+}
+
+.logo-texto {
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--color-primario-oscuro);
+}
+
+.logo-texto small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.navegacion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+}
+
+.navegacion a {
+  padding-block: 0.35rem;
+  color: var(--color-primario-oscuro);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.navegacion a:hover {
+  color: var(--color-acento);
+  text-decoration: underline;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding-block: 2.2rem 2.6rem;
+  background: linear-gradient(180deg, #fff3e2 0%, var(--color-fondo) 100%);
+}
+
+.hero-interior {
+  display: grid;
+  gap: 1.8rem;
+  align-items: center;
+}
+
+.hero-etiqueta {
+  display: inline-block;
+  margin-bottom: 0.7rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  background-color: var(--color-acento-suave);
+  color: var(--color-venta-texto);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.9rem, 7vw, 3rem);
+}
+
+.hero-descripcion {
+  max-width: 34rem;
+  margin-bottom: 1.4rem;
+  font-size: 1.08rem;
+  color: var(--color-texto-suave);
+}
+
+.hero-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.hero-ventajas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+  color: var(--color-primario);
+}
+
+.hero-ventajas li::before {
+  content: "✓ ";
+  color: var(--color-whatsapp);
+  font-weight: 800;
+}
+
+.hero-imagen {
+  margin: 0;
+}
+
+.hero-imagen img {
+  width: 100%;
+  border-radius: var(--radio);
+  border: 1px solid var(--color-borde);
+  box-shadow: var(--sombra-alta);
+}
+
+/* ---------- Secciones ---------- */
+.seccion {
+  padding-block: 2.6rem;
+}
+
+.seccion-cabecera {
+  max-width: 42rem;
+  margin-bottom: 1.5rem;
+}
+
+.seccion-cabecera h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 5vw, 2.1rem);
+}
+
+.seccion-cabecera p {
+  margin-bottom: 0;
+  color: var(--color-texto-suave);
+}
+
+/* ---------- Filtros del catálogo ---------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 0.8rem;
+}
+
+.boton-filtro {
+  min-height: 44px;
+  padding: 0.5rem 1.15rem;
+  border: 2px solid var(--color-primario);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--color-primario-oscuro);
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.boton-filtro:hover {
+  background-color: var(--color-acento-suave);
+}
+
+.boton-filtro.activo {
+  background-color: var(--color-primario-oscuro);
+  border-color: var(--color-primario-oscuro);
+  color: #fff;
+}
+
+.mensaje-resultado {
+  margin-bottom: 1.1rem;
+  color: var(--color-texto-suave);
+  font-size: 0.95rem;
+}
+
+/* ---------- Cuadrícula y tarjetas de libros ---------- */
+.rejilla-libros {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+}
+
+.tarjeta-libro {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-libro:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sombra-alta);
+}
+
+/* Franja superior con la inicial del título (portada decorativa) */
+.libro-portada {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 96px;
+  background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-acento) 100%);
+}
+
+.libro-portada span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.tarjeta-libro--prestamo .libro-portada {
+  background: linear-gradient(135deg, #14532d 0%, #2f8f4e 100%);
+}
+
+.tarjeta-libro--venta .libro-portada {
+  background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-acento) 100%);
+}
+
+.tarjeta-libro--reserva .libro-portada {
+  background: linear-gradient(135deg, #1e3a6e 0%, #4a6fb5 100%);
+}
+
+.tarjeta-cuerpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.35rem;
+  padding: 1.05rem 1.15rem 1.25rem;
+}
+
+.libro-categoria {
+  margin-bottom: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-acento);
+}
+
+.libro-titulo {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.libro-autor {
+  margin-bottom: 0.4rem;
+  color: var(--color-texto-suave);
+}
+
+/* Etiqueta de modalidad */
+.etiqueta {
+  align-self: flex-start;
+  margin: 0 0 0.9rem;
+  padding: 0.22rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.etiqueta--prestamo {
+  background-color: var(--color-prestamo-fondo);
+  color: var(--color-prestamo-texto);
+}
+
+.etiqueta--venta {
+  background-color: var(--color-venta-fondo);
+  color: var(--color-venta-texto);
+}
+
+.etiqueta--reserva {
+  background-color: var(--color-reserva-fondo);
+  color: var(--color-reserva-texto);
+}
+
+.sin-resultados {
+  padding: 1.2rem;
+  border: 1px dashed var(--color-borde);
+  border-radius: var(--radio);
+  background-color: var(--color-superficie);
+  color: var(--color-texto-suave);
+  text-align: center;
+}
+
+/* ---------- Ubicación y horarios ---------- */
+.seccion-ubicacion {
+  background-color: #fdf1e0;
+}
+
+.ubicacion-rejilla {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.ubicacion-info h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.ubicacion-info h3:not(:first-child) {
+  margin-top: 1.4rem;
+}
+
+.ubicacion-info address {
+  font-style: normal;
+  color: var(--color-texto-suave);
+}
+
+.horarios {
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+  max-width: 26rem;
+}
+
+.horarios li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.45rem;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.horarios strong {
+  color: var(--color-primario-oscuro);
+  white-space: nowrap;
+}
+
+.ubicacion-mapa iframe {
+  width: 100%;
+  height: 320px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background-color: var(--color-superficie);
+}
+
+.mapa-enlace {
+  margin-top: 0.6rem;
+  margin-bottom: 0;
+}
+
+.mapa-enlace a {
+  color: var(--color-primario-oscuro);
+  font-weight: 600;
+}
+
+/* ---------- Pie de página ---------- */
+.pie {
+  background-color: var(--color-primario-oscuro);
+  color: #f6e9d8;
+}
+
+.pie-interior {
+  display: grid;
+  gap: 0.35rem;
+  padding-block: 1.6rem;
+  text-align: center;
+}
+
+.pie p {
+  margin-bottom: 0;
+}
+
+.pie-marca {
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.pie-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.4rem;
+  margin-top: 0.6rem;
+}
+
+.pie-enlaces a {
+  color: #ffd9a8;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pie-enlaces a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+   Pantallas medianas (≥ 640px)
+   ============================================================ */
+@media (min-width: 640px) {
+  .rejilla-libros {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero {
+    padding-block: 3rem 3.4rem;
+  }
+
+  .seccion {
+    padding-block: 3.2rem;
+  }
+}
+
+/* ============================================================
+   Pantallas grandes (≥ 900px)
+   ============================================================ */
+@media (min-width: 900px) {
+  .hero-interior {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2.6rem;
+  }
+
+  .rejilla-libros {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem;
+  }
+
+  .ubicacion-rejilla {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 2.4rem;
+    align-items: start;
+  }
+
+  .ubicacion-mapa iframe {
+    height: 380px;
+  }
+
+  .boton-tarjeta:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* Respeto a usuarios que prefieren menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .tarjeta-libro,
+  .boton {
+    transition: none;
+  }
+
+  .tarjeta-libro:hover {
+    transform: none;
+  }
+}

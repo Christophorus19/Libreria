@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO local -->
+  <title>Librería El Rincón | Préstamo y venta de libros en tu barrio</title>
+  <meta name="description" content="Librería El Rincón, tu biblioteca comunitaria: pide prestado, compra o aparta libros por WhatsApp sin filas. Consulta el catálogo, horarios y ubicación.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#6b3f22">
+
+  <!-- Open Graph (compartir en redes / WhatsApp) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Librería El Rincón: Tu espacio de lectura en el barrio">
+  <meta property="og:description" content="Préstamo, venta y apartado de libros sin filas. Haz tu consulta por WhatsApp y pasa a recoger tu libro.">
+  <meta property="og:image" content="img/portada.webp">
+
+  <link rel="icon" href="img/logo.webp" type="image/webp">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Datos estructurados para SEO local -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BookStore",
+    "name": "Librería El Rincón",
+    "description": "Librería y biblioteca comunitaria con préstamo, venta y apartado de libros sin filas.",
+    "image": "img/portada.webp",
+    "telephone": "+52-993-000-0000",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle de los Libros 123, Col. Centro",
+      "addressLocality": "Villahermosa",
+      "addressRegion": "Tabasco",
+      "addressCountry": "MX"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "18:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "15:00" }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <a class="enlace-saltar" href="#catalogo">Saltar al catálogo</a>
+
+  <!-- ===== Encabezado ===== -->
+  <header class="encabezado">
+    <div class="contenedor encabezado-interior">
+      <a class="logo" href="#inicio" aria-label="Librería El Rincón — ir al inicio">
+        <img class="logo-imagen" src="img/logo.webp" alt="Logo de Librería El Rincón: un libro abierto" width="44" height="44">
+        <span class="logo-texto">Librería El Rincón<small>Biblioteca comunitaria</small></span>
+      </a>
+      <nav class="navegacion" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="inicio" aria-labelledby="titulo-principal">
+      <div class="contenedor hero-interior">
+        <div class="hero-texto">
+          <p class="hero-etiqueta">Biblioteca comunitaria del barrio</p>
+          <h1 id="titulo-principal">Librería El Rincón: Tu espacio de lectura en el barrio</h1>
+          <p class="hero-descripcion">
+            Pide prestado, compra o aparta tu próximo libro con un solo mensaje de WhatsApp.
+            Sin filas y sin prisas: te lo apartamos y pasas a recogerlo cuando gustes.
+          </p>
+          <div class="hero-acciones">
+            <a id="enlace-whatsapp-general" class="boton boton-whatsapp"
+               href="https://wa.me/529930000000?text=Hola%2C%20quiero%20hacer%20una%20consulta%20general%20sobre%20libros%20de%20Librer%C3%ADa%20El%20Rinc%C3%B3n."
+               target="_blank" rel="noopener">Hacer una consulta por WhatsApp</a>
+            <a class="boton boton-secundario" href="#catalogo">Ver catálogo</a>
+          </div>
+          <ul class="hero-ventajas">
+            <li>Préstamo de libros</li>
+            <li>Venta y apartado</li>
+            <li>Sin filas</li>
+          </ul>
+        </div>
+
+        <figure class="hero-imagen">
+          <img src="img/portada.webp"
+               alt="Ilustración de una pila de libros junto a un libro abierto, en tonos cálidos"
+               width="1200" height="900" fetchpriority="high" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Catálogo interactivo ===== -->
+    <section class="seccion" id="catalogo" aria-labelledby="titulo-catalogo">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <h2 id="titulo-catalogo">Explora el catálogo</h2>
+          <p>Filtra por modalidad y pide tu libro por WhatsApp. Te confirmamos disponibilidad al momento.</p>
+        </div>
+
+        <div class="filtros" role="group" aria-label="Filtrar libros por modalidad">
+          <button type="button" class="boton-filtro activo" data-modalidad="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="boton-filtro" data-modalidad="prestamo" aria-pressed="false">Préstamo</button>
+          <button type="button" class="boton-filtro" data-modalidad="venta" aria-pressed="false">Venta</button>
+        </div>
+
+        <p class="mensaje-resultado" id="mensaje-resultado" aria-live="polite"></p>
+
+        <!-- La cuadrícula se rellena dinámicamente con JavaScript (js/app.js) -->
+        <div class="rejilla-libros" id="rejilla-libros"></div>
+
+        <noscript>
+          <p class="sin-resultados">Para ver el catálogo interactivo activa JavaScript en tu navegador, o escríbenos por WhatsApp y te compartimos los títulos disponibles.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ===== Ubicación y horarios ===== -->
+    <section class="seccion seccion-ubicacion" id="ubicacion" aria-labelledby="titulo-ubicacion">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <h2 id="titulo-ubicacion">Ubicación y horarios</h2>
+          <p>Pásate a saludar o recoge tu apartado. Aquí te esperamos.</p>
+        </div>
+
+        <div class="ubicacion-rejilla">
+          <div class="ubicacion-info">
+            <h3>Visítanos</h3>
+            <address>
+              Calle de los Libros 123, Col. Centro<br>
+              Villahermosa, Tabasco, México
+            </address>
+
+            <h3>Horarios de atención</h3>
+            <ul class="horarios">
+              <li><span>Lunes a viernes</span><strong>10:00 – 20:00</strong></li>
+              <li><span>Sábado</span><strong>10:00 – 18:00</strong></li>
+              <li><span>Domingo</span><strong>11:00 – 15:00</strong></li>
+            </ul>
+
+            <a id="enlace-whatsapp-ubicacion" class="boton boton-whatsapp"
+               href="https://wa.me/529930000000?text=Hola%2C%20quiero%20hacer%20una%20consulta%20general%20sobre%20libros%20de%20Librer%C3%ADa%20El%20Rinc%C3%B3n."
+               target="_blank" rel="noopener">Consultar dudas por WhatsApp</a>
+          </div>
+
+          <div class="ubicacion-mapa">
+            <iframe title="Mapa de la ubicación de Librería El Rincón en Villahermosa, Tabasco"
+                    src="https://www.google.com/maps?q=Villahermosa%2C%20Tabasco%2C%20M%C3%A9xico&amp;output=embed"
+                    loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <p class="mapa-enlace">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Villahermosa%2C+Tabasco%2C+M%C3%A9xico"
+                 target="_blank" rel="noopener">Abrir en Google Maps</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Pie de página ===== -->
+  <footer class="pie">
+    <div class="contenedor pie-interior">
+      <p class="pie-marca"><strong>Librería El Rincón</strong></p>
+      <p>&copy; <span>2026</span> Librería El Rincón. Todos los derechos reservados.</p>
+      <nav class="pie-enlaces" aria-label="Enlaces del pie de página">
+        <a id="enlace-whatsapp-footer"
+           href="https://wa.me/529930000000?text=Hola%2C%20quiero%20hacer%20una%20consulta%20general%20sobre%20libros%20de%20Librer%C3%ADa%20El%20Rinc%C3%B3n."
+           target="_blank" rel="noopener">WhatsApp</a>
+        <a href="#inicio">Volver arriba</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
